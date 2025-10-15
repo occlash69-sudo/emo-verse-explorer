@@ -1,11 +1,13 @@
 import { Link, useLocation } from "react-router-dom";
-import { Brain, Menu, X } from "lucide-react";
+import { Brain, Menu, X, Moon, Sun } from "lucide-react";
 import { useState } from "react";
+import { useTheme } from "next-themes";
 import { Button } from "./ui/button";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+  const { theme, setTheme } = useTheme();
 
   const navLinks = [
     { name: "Home", path: "/" },
@@ -48,6 +50,17 @@ const Navbar = () => {
                 </Button>
               </Link>
             ))}
+            
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              className="ml-2"
+            >
+              <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+              <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+              <span className="sr-only">Toggle theme</span>
+            </Button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -78,6 +91,16 @@ const Navbar = () => {
                 </Button>
               </Link>
             ))}
+            
+            <Button
+              variant="ghost"
+              className="w-full justify-start"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            >
+              <Sun className="h-5 w-5 mr-2 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+              <Moon className="absolute h-5 w-5 ml-0 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+              <span className="ml-7">Toggle theme</span>
+            </Button>
           </div>
         )}
       </div>
