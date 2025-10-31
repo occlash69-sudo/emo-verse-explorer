@@ -1,4 +1,5 @@
 import { Card } from "@/components/ui/card";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { Users, Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -51,9 +52,9 @@ const Team = () => {
         {/* Team Members */}
         <div className="grid md:grid-cols-2 gap-8 mb-16">
           {teamMembers.map((member, index) => (
-            <Card
+            <SpotlightCard
               key={index}
-              className="p-8 glass border-border/50 hover:border-primary/50 transition-all hover-lift"
+              className="p-8 glass border-border/50 hover-lift"
             >
               <div className="flex flex-col items-center text-center space-y-4">
                 <div className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center text-5xl">
@@ -76,12 +77,12 @@ const Team = () => {
                   </Button>
                 </div>
               </div>
-            </Card>
+            </SpotlightCard>
           ))}
         </div>
 
         {/* Project Info */}
-        <Card className="p-8 md:p-12 glass border-border/50">
+        <SpotlightCard className="p-8 md:p-12 glass border-border/50">
           <div className="max-w-3xl mx-auto space-y-6">
             <h2 className="text-2xl font-bold text-center mb-6">Project Information</h2>
             
@@ -126,7 +127,7 @@ const Team = () => {
               </div>
             </div>
           </div>
-        </Card>
+        </SpotlightCard>
       </div>
     </div>
   );

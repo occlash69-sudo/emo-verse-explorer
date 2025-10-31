@@ -1,4 +1,5 @@
 import { Card } from "@/components/ui/card";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { Brain, Database, Sparkles, Zap, Target, Award } from "lucide-react";
 
 const About = () => {
@@ -58,7 +59,7 @@ const About = () => {
         </div>
 
         {/* Overview */}
-        <Card className="p-8 md:p-12 glass border-border/50 mb-12">
+        <SpotlightCard className="p-8 md:p-12 glass border-border/50 mb-12">
           <div className="flex items-start gap-4 mb-6">
             <div className="p-3 rounded-lg bg-primary/10">
               <Target className="h-6 w-6 text-primary" />
@@ -79,16 +80,16 @@ const About = () => {
               </p>
             </div>
           </div>
-        </Card>
+        </SpotlightCard>
 
         {/* Features */}
         <div className="mb-12">
           <h2 className="text-3xl font-bold text-center mb-8">Key Features</h2>
           <div className="grid md:grid-cols-2 gap-6">
             {features.map((feature, index) => (
-              <Card
+              <SpotlightCard
                 key={index}
-                className="p-6 glass border-border/50 hover:border-primary/50 transition-all hover-lift"
+                className="p-6 glass border-border/50 hover-lift"
               >
                 <div className="flex items-start gap-4">
                   <div className="p-3 rounded-lg bg-primary/10 shrink-0">
@@ -99,13 +100,13 @@ const About = () => {
                     <p className="text-muted-foreground">{feature.description}</p>
                   </div>
                 </div>
-              </Card>
+              </SpotlightCard>
             ))}
           </div>
         </div>
 
         {/* Emotions */}
-        <Card className="p-8 glass border-border/50 mb-12">
+        <SpotlightCard className="p-8 glass border-border/50 mb-12">
           <div className="flex items-center gap-3 mb-6">
             <div className="p-3 rounded-lg bg-primary/10">
               <Award className="h-6 w-6 text-primary" />
@@ -123,10 +124,10 @@ const About = () => {
               </div>
             ))}
           </div>
-        </Card>
+        </SpotlightCard>
 
         {/* Tech Stack */}
-        <Card className="p-8 glass border-border/50">
+        <SpotlightCard className="p-8 glass border-border/50">
           <div className="flex items-center gap-3 mb-6">
             <div className="p-3 rounded-lg bg-primary/10">
               <Sparkles className="h-6 w-6 text-primary" />
@@ -153,7 +154,7 @@ const About = () => {
               </ul>
             </div>
           </div>
-        </Card>
+        </SpotlightCard>
       </div>
     </div>
   );

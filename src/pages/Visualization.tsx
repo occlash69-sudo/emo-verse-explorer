@@ -1,4 +1,5 @@
 import { Card } from "@/components/ui/card";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { BarChart3, PieChart, TrendingUp } from "lucide-react";
 import { BarChart, Bar, PieChart as RechartsPie, Pie, Cell, ResponsiveContainer, XAxis, YAxis, Tooltip, Legend } from "recharts";
 
@@ -42,7 +43,7 @@ const Visualization = () => {
           {/* Distribution Charts */}
           <div className="grid lg:grid-cols-2 gap-8">
             {/* Bar Chart */}
-            <Card className="p-6 glass border-border/50 space-y-4">
+            <SpotlightCard className="p-6 glass border-border/50 space-y-4">
               <div className="flex items-center gap-2">
                 <div className="p-2 rounded-lg bg-primary/10">
                   <BarChart3 className="h-5 w-5 text-primary" />
@@ -71,10 +72,10 @@ const Visualization = () => {
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>
-            </Card>
+            </SpotlightCard>
 
             {/* Pie Chart */}
-            <Card className="p-6 glass border-border/50 space-y-4">
+            <SpotlightCard className="p-6 glass border-border/50 space-y-4">
               <div className="flex items-center gap-2">
                 <div className="p-2 rounded-lg bg-primary/10">
                   <PieChart className="h-5 w-5 text-primary" />
@@ -110,11 +111,11 @@ const Visualization = () => {
                   />
                 </RechartsPie>
               </ResponsiveContainer>
-            </Card>
+            </SpotlightCard>
           </div>
 
           {/* Timeline Chart */}
-          <Card className="p-6 glass border-border/50 space-y-4">
+          <SpotlightCard className="p-6 glass border-border/50 space-y-4">
             <div className="flex items-center gap-2">
               <div className="p-2 rounded-lg bg-primary/10">
                 <TrendingUp className="h-5 w-5 text-primary" />
@@ -146,25 +147,25 @@ const Visualization = () => {
                 <Bar dataKey="neutral" stackId="a" fill="hsl(240, 5%, 64%)" />
               </BarChart>
             </ResponsiveContainer>
-          </Card>
+          </SpotlightCard>
 
           {/* Stats Cards */}
           <div className="grid md:grid-cols-3 gap-6">
-            <Card className="p-6 glass border-border/50 text-center space-y-2">
+            <SpotlightCard className="p-6 glass border-border/50 text-center space-y-2">
               <div className="text-4xl">😊</div>
               <div className="text-3xl font-bold text-primary">45%</div>
               <p className="text-sm text-muted-foreground">Most Detected</p>
-            </Card>
-            <Card className="p-6 glass border-border/50 text-center space-y-2">
+            </SpotlightCard>
+            <SpotlightCard className="p-6 glass border-border/50 text-center space-y-2">
               <div className="text-4xl">📊</div>
               <div className="text-3xl font-bold text-primary">7</div>
               <p className="text-sm text-muted-foreground">Emotions Tracked</p>
-            </Card>
-            <Card className="p-6 glass border-border/50 text-center space-y-2">
+            </SpotlightCard>
+            <SpotlightCard className="p-6 glass border-border/50 text-center space-y-2">
               <div className="text-4xl">✨</div>
               <div className="text-3xl font-bold text-primary">98%</div>
               <p className="text-sm text-muted-foreground">Accuracy</p>
-            </Card>
+            </SpotlightCard>
           </div>
         </div>
       </div>
