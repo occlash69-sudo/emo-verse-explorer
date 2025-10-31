@@ -5,6 +5,8 @@ import { Card } from "@/components/ui/card";
 import { Brain, Sparkles, Upload, Zap } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 interface EmotionResult {
   emotion: string;
@@ -18,6 +20,7 @@ const Analyzer = () => {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [results, setResults] = useState<EmotionResult[]>([]);
   const [dominantEmotion, setDominantEmotion] = useState<EmotionResult | null>(null);
+  const { toast } = useToast();
 
   const emotionData = {
     happy: { color: "emotion-happy", emoji: "😊" },
@@ -34,23 +37,46 @@ const Analyzer = () => {
 
     setIsAnalyzing(true);
 
-    // Simulate API call - replace with actual ML model call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    try {
+      const { data, error } = await supabase.functions.invoke("analyze-emotion", {
+        body: { text },
+      });
 
-    // Mock results for demonstration
-    const mockResults: EmotionResult[] = [
-      { emotion: "happy", confidence: 45, ...emotionData.happy },
-      { emotion: "love", confidence: 25, ...emotionData.love },
-      { emotion: "surprise", confidence: 15, ...emotionData.surprise },
-      { emotion: "neutral", confidence: 10, ...emotionData.neutral },
-      { emotion: "sad", confidence: 3, ...emotionData.sad },
-      { emotion: "angry", confidence: 1, ...emotionData.angry },
-      { emotion: "fear", confidence: 1, ...emotionData.fear },
-    ].sort((a, b) => b.confidence - a.confidence);
+      if (error) throw error;
 
-    setResults(mockResults);
-    setDominantEmotion(mockResults[0]);
-    setIsAnalyzing(false);
+      if (data?.error) {
+        toast({
+          title: "Error",
+          description: data.error,
+          variant: "destructive",
+        });
+        setIsAnalyzing(false);
+        return;
+      }
+
+      const emotionsWithMetadata: EmotionResult[] = data.emotions.map((e: any) => ({
+        ...e,
+        color: emotionData[e.emotion as keyof typeof emotionData]?.color || "emotion-neutral",
+        emoji: emotionData[e.emotion as keyof typeof emotionData]?.emoji || "😐",
+      }));
+
+      setResults(emotionsWithMetadata);
+      setDominantEmotion(emotionsWithMetadata[0]);
+      
+      toast({
+        title: "Analysis Complete",
+        description: `Detected ${emotionsWithMetadata[0].emotion} emotion with ${emotionsWithMetadata[0].confidence}% confidence`,
+      });
+    } catch (error) {
+      console.error("Error analyzing emotion:", error);
+      toast({
+        title: "Error",
+        description: "Failed to analyze emotion. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsAnalyzing(false);
+    }
   };
 
   const getEmotionGradient = (emotion: string) => {
