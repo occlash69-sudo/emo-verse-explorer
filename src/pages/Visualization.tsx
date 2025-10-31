@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
+import { MagicBento, MagicBentoGrid } from "@/components/ui/magic-bento";
 import { BarChart3, PieChart, TrendingUp } from "lucide-react";
 import { BarChart, Bar, PieChart as RechartsPie, Pie, Cell, ResponsiveContainer, XAxis, YAxis, Tooltip, Legend } from "recharts";
 
@@ -150,23 +151,23 @@ const Visualization = () => {
           </SpotlightCard>
 
           {/* Stats Cards */}
-          <div className="grid md:grid-cols-3 gap-6">
-            <SpotlightCard className="p-6 glass border-border/50 text-center space-y-2">
+          <MagicBentoGrid className="md:grid-cols-3">
+            <MagicBento className="glass border-border/50 text-center space-y-2">
               <div className="text-4xl">😊</div>
               <div className="text-3xl font-bold text-primary">45%</div>
               <p className="text-sm text-muted-foreground">Most Detected</p>
-            </SpotlightCard>
-            <SpotlightCard className="p-6 glass border-border/50 text-center space-y-2">
+            </MagicBento>
+            <MagicBento className="glass border-border/50 text-center space-y-2">
               <div className="text-4xl">📊</div>
               <div className="text-3xl font-bold text-primary">7</div>
               <p className="text-sm text-muted-foreground">Emotions Tracked</p>
-            </SpotlightCard>
-            <SpotlightCard className="p-6 glass border-border/50 text-center space-y-2">
+            </MagicBento>
+            <MagicBento className="glass border-border/50 text-center space-y-2">
               <div className="text-4xl">✨</div>
               <div className="text-3xl font-bold text-primary">98%</div>
               <p className="text-sm text-muted-foreground">Accuracy</p>
-            </SpotlightCard>
-          </div>
+            </MagicBento>
+          </MagicBentoGrid>
         </div>
       </div>
     </div>

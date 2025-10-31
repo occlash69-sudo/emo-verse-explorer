@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
+import { MagicBento, MagicBentoGrid } from "@/components/ui/magic-bento";
 import { Users, Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -50,11 +51,11 @@ const Team = () => {
         </div>
 
         {/* Team Members */}
-        <div className="grid md:grid-cols-2 gap-8 mb-16">
+        <MagicBentoGrid className="md:grid-cols-2 mb-16">
           {teamMembers.map((member, index) => (
-            <SpotlightCard
+            <MagicBento
               key={index}
-              className="p-8 glass border-border/50 hover-lift"
+              className="p-8 glass border-border/50"
             >
               <div className="flex flex-col items-center text-center space-y-4">
                 <div className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center text-5xl">
@@ -77,9 +78,9 @@ const Team = () => {
                   </Button>
                 </div>
               </div>
-            </SpotlightCard>
+            </MagicBento>
           ))}
-        </div>
+        </MagicBentoGrid>
 
         {/* Project Info */}
         <SpotlightCard className="p-8 md:p-12 glass border-border/50">

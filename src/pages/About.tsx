@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
+import { MagicBento, MagicBentoGrid } from "@/components/ui/magic-bento";
 import { Brain, Database, Sparkles, Zap, Target, Award } from "lucide-react";
 
 const About = () => {
@@ -85,11 +86,11 @@ const About = () => {
         {/* Features */}
         <div className="mb-12">
           <h2 className="text-3xl font-bold text-center mb-8">Key Features</h2>
-          <div className="grid md:grid-cols-2 gap-6">
+          <MagicBentoGrid className="md:grid-cols-2">
             {features.map((feature, index) => (
-              <SpotlightCard
+              <MagicBento
                 key={index}
-                className="p-6 glass border-border/50 hover-lift"
+                className="glass border-border/50"
               >
                 <div className="flex items-start gap-4">
                   <div className="p-3 rounded-lg bg-primary/10 shrink-0">
@@ -100,9 +101,9 @@ const About = () => {
                     <p className="text-muted-foreground">{feature.description}</p>
                   </div>
                 </div>
-              </SpotlightCard>
+              </MagicBento>
             ))}
-          </div>
+          </MagicBentoGrid>
         </div>
 
         {/* Emotions */}
