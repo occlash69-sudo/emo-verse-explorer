@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Brain, Sparkles, BarChart3, Zap } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 
 const Home = () => {
   const emotions = [
@@ -109,16 +110,16 @@ const Home = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {features.map((feature, index) => (
-              <Card
+              <SpotlightCard
                 key={index}
-                className="p-6 glass border-border/50 hover:border-primary/50 transition-all hover-lift cursor-pointer group"
+                className="p-6 glass border-border/50 hover-lift cursor-pointer group"
               >
                 <div className="mb-4 p-3 rounded-lg bg-primary/10 w-fit group-hover:bg-primary/20 transition-colors">
                   <feature.icon className="h-6 w-6 text-primary" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
                 <p className="text-muted-foreground">{feature.description}</p>
-              </Card>
+              </SpotlightCard>
             ))}
           </div>
         </div>

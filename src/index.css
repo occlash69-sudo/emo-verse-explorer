@@ -157,4 +157,14 @@ All colors MUST be HSL.
   .hover-lift:hover {
     transform: translateY(-4px);
   }
+
+  /* Spotlight card */
+  .spotlight-card {
+    transition: var(--transition-smooth);
+  }
+
+  .spotlight-card:hover {
+    border-color: hsl(var(--primary) / 0.5);
+    box-shadow: 0 10px 30px -10px hsl(var(--primary) / 0.3);
+  }
 }
