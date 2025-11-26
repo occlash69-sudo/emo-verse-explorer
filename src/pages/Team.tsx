@@ -11,28 +11,28 @@ import teamMember4Image from "@/assets/team-member-4.jpg";
 const Team = () => {
   const teamMembers = [
     {
-      name: "Team Member 1",
+      name: "JYOTHIRADITYA V",
       role: "ML Engineer & Project Lead",
       bio: "Specialized in Deep Learning and NLP with focus on emotion detection systems.",
       avatar: "👨‍💻",
       image: teamMember1Image,
     },
     {
-      name: "Team Member 2",
+      name: "DHANARAJ PATIL",
       role: "Data Scientist",
       bio: "Expert in data preprocessing, feature engineering, and model optimization.",
       avatar: "👩‍💻",
       image: teamMember2Image,
     },
     {
-      name: "Team Member 3",
+      name: "PRATHAM R",
       role: "Full Stack Developer",
       bio: "Frontend and backend development, UI/UX design, and system integration.",
       avatar: "👨‍💼",
       image: teamMember3Image,
     },
     {
-      name: "Team Member 4",
+      name: "KARTHIK RS",
       role: "Research Analyst",
       bio: "Research on emotion datasets, model evaluation, and performance metrics.",
       avatar: "👩‍🔬",
