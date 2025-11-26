@@ -3,6 +3,7 @@ import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { MagicBento, MagicBentoGrid } from "@/components/ui/magic-bento";
 import { Users, Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import teamMember1Image from "@/assets/team-member-1.jpg";
 
 const Team = () => {
   const teamMembers = [
@@ -11,6 +12,7 @@ const Team = () => {
       role: "ML Engineer & Project Lead",
       bio: "Specialized in Deep Learning and NLP with focus on emotion detection systems.",
       avatar: "👨‍💻",
+      image: teamMember1Image,
     },
     {
       name: "Team Member 2",
@@ -58,8 +60,12 @@ const Team = () => {
               className="p-8 glass border-border/50"
             >
               <div className="flex flex-col items-center text-center space-y-4">
-                <div className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center text-5xl">
-                  {member.avatar}
+                <div className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center text-5xl overflow-hidden">
+                  {member.image ? (
+                    <img src={member.image} alt={member.name} className="w-full h-full object-cover" />
+                  ) : (
+                    member.avatar
+                  )}
                 </div>
                 <div>
                   <h3 className="text-2xl font-bold mb-1">{member.name}</h3>
