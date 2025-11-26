@@ -4,6 +4,7 @@ import { MagicBento, MagicBentoGrid } from "@/components/ui/magic-bento";
 import { Users, Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import teamMember1Image from "@/assets/team-member-1.jpg";
+import teamMember4Image from "@/assets/team-member-4.jpg";
 
 const Team = () => {
   const teamMembers = [
@@ -31,6 +32,7 @@ const Team = () => {
       role: "Research Analyst",
       bio: "Research on emotion datasets, model evaluation, and performance metrics.",
       avatar: "👩‍🔬",
+      image: teamMember4Image,
     },
   ];
 
