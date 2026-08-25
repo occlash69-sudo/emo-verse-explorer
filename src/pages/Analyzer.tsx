@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
-import { Brain, Sparkles, Upload, Zap } from "lucide-react";
+import { Brain, Sparkles, Zap } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
@@ -144,9 +144,6 @@ const Analyzer = () => {
                     Detect Emotion
                   </>
                 )}
-              </Button>
-              <Button variant="outline" className="glass">
-                <Upload className="h-4 w-4" />
               </Button>
             </div>
 
