@@ -133,6 +133,18 @@ const Analyzer = () => {
                 disabled={!text.trim() || isAnalyzing}
                 className="flex-1 glow"
               >
+                {isAnalyzing ? (
+                  <>
+                    <Sparkles className="mr-2 h-4 w-4 animate-spin" />
+                    Analyzing...
+                  </>
+                ) : (
+                  <>
+                    <Brain className="mr-2 h-4 w-4" />
+                    Detect Emotion
+                  </>
+                )}
+              </Button>
             </div>
 
             <p className="text-sm text-muted-foreground">
