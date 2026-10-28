@@ -1,73 +1,136 @@
-# Welcome to your Lovable project
+# emo-verse-explorer
 
-## Project info
+Create a modern, interactive website project titled “DeepEmote: Text-Based Emotion Detection using Machine Learning and Deep Learning.”
 
-**URL**: https://lovable.dev/projects/fe4fe048-a529-414a-823d-9c1eb14d3fe6
+The website should allow users to input or upload text and analyze emotions such as happy, sad, angry, fear, surprise, love, and neutral.
 
-## How can I edit this code?
+Include the following features and design elements:
 
-There are several ways of editing your application.
+🧩 Core Functionality:
 
-**Use Lovable**
+Text input box for users to type or paste text.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/fe4fe048-a529-414a-823d-9c1eb14d3fe6) and start prompting.
+“Detect Emotion” button that predicts the dominant emotion and shows confidence scores.
 
-Changes made via Lovable will be committed automatically to this repo.
+Option to upload .txt or .csv files to analyze multiple sentences.
 
-**Use your preferred IDE**
+Visualization of emotion distribution using a bar or pie chart.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+Ability to switch between Machine Learning models (e.g., Logistic Regression, SVM) and Deep Learning models (e.g., LSTM, BERT, RoBERTa).
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+Real-time detection while typing (live mode).
 
-Follow these steps:
+Multilingual emotion detection (English + regional languages).
+
+Emotion timeline visualization for longer texts (sentence-by-sentence emotions).
+
+Optional chat emotion analysis for uploaded WhatsApp/Telegram chats.
+
+💡 Advanced Add-ons:
+
+Voice-to-text input to detect emotion from spoken words.
+
+Chatbot mode that responds empathetically based on detected emotion.
+
+History dashboard showing previously analyzed emotions.
+
+Dark/Light mode toggle.
+
+Mobile-responsive layout.
+
+🖥️ Design & UI/UX:
+
+Minimal, futuristic design using TailwindCSS or Bootstrap.
+
+Emotion-based color themes:
+
+😊 Happy → Yellow
+
+😢 Sad → Blue
+
+😠 Angry → Red
+
+😱 Fear → Purple
+
+😮 Surprise → Orange
+
+😐 Neutral → Gray
+
+Clean animations (e.g., Framer Motion or smooth transitions).
+
+Include pages: Home, Analyzer, Visualization, About, and Team.
+
+Add project title, description, dataset info, and team member details.
+
+⚙️ Tech Stack:
+
+Frontend: React.js / HTML / CSS / JavaScript
+
+Backend: Flask or FastAPI
+
+ML/DL: scikit-learn, TensorFlow / PyTorch, Hugging Face Transformers
+
+Data handling: Pandas, NumPy
+
+Visualization: Chart.js / Plotly
+
+Deployment: Render / Hugging Face Spaces / Streamlit / AWS
+
+📚 Dataset Suggestions:
+
+Emotion Dataset (Hugging Face)
+
+GoEmotions by Google (27 emotions)
+
+ISEAR Dataset
+
+Kaggle “Emotion Detection from Text” dataset
+
+🎯 Output Expectation:
+
+Professional, clean, and functional UI.
+
+Fully working emotion detection backend with both ML and DL model options.
+
+Emotion confidence chart visualization.
+
+Modular project folder structure: app.py, model/, templates/, static/, data/.
+
+Ready for deployment and demonstration as a mini-project or portfolio app.
+
+Optional Titles:
+
+DeepEmote
+
+FeelFinder
+
+EmoSense
+
+MoodMatrix
+
+Text2Feel
+
+Make it look creative, futuristic, and user-friendly, blending AI + emotion visualization to impress in a college project or hackathon.
+
+This project was built with [Lovable](https://lovable.dev).
+
+**Live app**: https://emo-verse-explorer.lovable.app
+
+## Build with Lovable
+
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/fe4fe048-a529-414a-823d-9c1eb14d3fe6).
+
+- **Ship faster**: describe what you want to build and Lovable handles the code.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+
+## Development
+
+Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
+git clone <this-repository-url>
+cd <repository-name>
 npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
 npm run dev
 ```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/fe4fe048-a529-414a-823d-9c1eb14d3fe6) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
